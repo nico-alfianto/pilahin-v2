@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PILAHIN · Borneo Impact 2026 | Subtema Lingkungan - LKTI FISIP UPR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-hover: #047857;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f5;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #065f46;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, 0.25);
+    }
+    .tab-inactive {
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-[calc(100vw-2rem)] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- Modal Panduan Lengkap MVP -->
+  <div id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-emerald-100 overflow-hidden animate-view">
+      <div class="flex items-start justify-between gap-3 p-4 sm:p-6 border-b border-slate-100 shrink-0">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800 mb-1.5">
+            Panduan Lengkap MVP · Subtema: Lingkungan (Inovasi Sosial)
+          </span>
+          <h2 id="guideTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">Cara Menggunakan Aplikasi PILAHIN</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Prototipe inovasi sosial siap coba tanpa wajib login — memvisualisasikan alur pemilahan sampah di tingkat rumah tangga untuk mendukung daur ulang mekanis.
+          </p>
+        </div>
+        <button type="button" onclick="closeModal('guideModal')" aria-label="Tutup panduan" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 font-bold text-base transition">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-100">
+            <h3 class="font-bold text-emerald-950 text-xs sm:text-sm">1. Home - Dashboard & Jadwal</h3>
+            <p class="text-slate-600 text-xs mt-1 leading-relaxed">Pantau XP, Eco Points, level, dan streak pengguna, serta akses informasi edukasi, tantangan harian, jadwal setor sampah, dan lokasi fasilitas pengelolaan sampah.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/80 border border-teal-100">
+            <h3 class="font-bold text-teal-950 text-xs sm:text-sm">2. Scan - Cek Kelayakan Daur Ulang</h3>
+            <p class="text-slate-600 text-xs mt-1 leading-relaxed">Simulasi identifikasi kategori polimer plastik (PET #1, HDPE #2, PP #5) beserta panduan pemilahan visual untuk mencegah kontaminasi silang di tingkat rumah tangga.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-100">
+            <h3 class="font-bold text-amber-950 text-xs sm:text-sm">3. Challenge - Misi & Tukar Poin</h3>
+            <p class="text-slate-600 text-xs mt-1 leading-relaxed">Selesaikan simulasi misi harian, mingguan, dan komunitas untuk mengumpulkan XP & Eco Points, lalu uji skema penukaran ke voucher UMKM lokal atau saldo bank sampah.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-100">
+            <h3 class="font-bold text-sky-950 text-xs sm:text-sm">4. Community & Profile - Aksi & Riset</h3>
+            <p class="text-slate-600 text-xs mt-1 leading-relaxed">Lihat simulasi ruang kolaborasi masyarakat serta tinjau data benchmark riset Bogor (n = 9.543 observasi) yang melandasi perancangan sistem PILAHIN.</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          <strong class="text-slate-800">Catatan Transparansi Data:</strong> PILAHIN merupakan prototipe gagasan inovasi sosial berbasis web. Fitur Scan, XP, Eco Points, Challenge, Community, dan penukaran reward ditampilkan sebagai simulasi interaktif. Data aktivitas pengguna disimpan secara lokal melalui browser dan bukan merupakan data penggunaan masyarakat secara nyata. Integrasi AI, bank sampah, UMKM, serta sistem penukaran reward masih memerlukan pengembangan dan kerja sama lebih lanjut.
+        </div>
+      </div>
+
+      <div class="p-4 sm:px-6 sm:py-4 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <span class="text-xs font-semibold text-emerald-800">Rencana Pilot: 2–3 RW (8–12 Minggu) di Jekan Raya & Pahandut</span>
+        <button type="button" onclick="dismissGuidePermanently()" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition">
+          Mengerti, Mulai Eksplorasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Akun -->
+  <div id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 animate-view">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="accountTitle" class="font-bold text-slate-900 text-base">Akun & Profil Simulasi</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Prototipe dapat langsung dipakai tanpa login, atau sesuaikan nama simulasi.</p>
+        </div>
+        <button type="button" onclick="closeModal('accountModal')" aria-label="Tutup modal akun" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveAccountModal(event)" class="mt-4 space-y-3.5">
+        <button type="button" onclick="quickGoogleLogin()" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 active:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 flex items-center justify-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center">G</span>
+          Gunakan Profil Demo (Eco Hero)
+        </button>
+        <div>
+          <label for="modalNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Nama Tampilan (Simulasi)</label>
+          <input id="modalNameInput" type="text" maxlength="30" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600" />
+        </div>
+        <div>
+          <label for="modalEmailInput" class="block text-xs font-semibold text-slate-700 mb-1">Email (Opsional)</label>
+          <input id="modalEmailInput" type="email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600" />
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('accountModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Mode Tamu</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">Simpan Profil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-700 group-hover:bg-emerald-800 text-white flex items-center justify-center font-extrabold text-base sm:text-lg shadow-sm shrink-0 transition">P</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base">PILAHIN</span>
+            <span class="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold rounded-md bg-emerald-100 text-emerald-800 whitespace-nowrap">BORNEO IMPACT 2026</span>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate hidden sm:block">Subtema: Lingkungan · Inovasi Sosial Pengelolaan Limbah Plastik</p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button type="button" onclick="switchTab('home')" data-tab="home" class="tab-btn tab-active px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Home</button>
+        <button type="button" onclick="switchTab('scan')" data-tab="scan" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Scan</button>
+        <button type="button" onclick="switchTab('challenge')" data-tab="challenge" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Challenge</button>
+        <button type="button" onclick="switchTab('community')" data-tab="community" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Community</button>
+        <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Profile</button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="openModal('guideModal')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] sm:text-xs font-bold border border-emerald-200 transition">
+          Cara Pakai
+        </button>
+        <button type="button" onclick="openAccountModal()" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] sm:text-xs font-bold transition max-w-[130px] sm:max-w-[180px]">
+          <span id="headerAvatar" class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">EH</span>
+          <span id="headerUserName" class="truncate">Eco Hero</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-24 md:pb-10">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-section animate-view space-y-5 sm:space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-800 text-white p-5 sm:p-7 md:p-8 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] sm:text-xs font-semibold">
+                Subtema: Lingkungan · LKTI FISIP UPR 2026 "Borneo Impact"
+              </span>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] sm:text-[11px] font-extrabold tracking-wide uppercase">
+                DATA SIMULASI PROTOTIPE
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-snug">
+              Halo, <span id="heroUserName">Eco Hero</span>! 👋 <br/>
+              <span class="text-emerald-200">Inovasi Sosial untuk Masyarakat Inklusif & Berdaya.</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+              Pantau XP, Eco Points, level, dan streak pengguna, serta akses informasi edukasi, tantangan harian, jadwal setor sampah, dan lokasi fasilitas pengelolaan sampah.
+            </p>
+            <div class="pt-1 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+              <button type="button" onclick="switchTab('scan')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-extrabold shadow transition text-center">
+                Coba Simulasi Scan Sampah →
+              </button>
+              <button type="button" onclick="switchTab('challenge')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-700/70 hover:bg-emerald-700 text-white border border-emerald-400/30 text-xs font-bold transition text-center">
+                Lihat Misi & Poin Sirkular
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Grid with Simulation Label -->
+          <div class="w-full lg:w-[310px] shrink-0 space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">● DATA SIMULASI PROTOTIPE</span>
+              <span class="text-[10px] text-emerald-200/80">localStorage</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                <p class="text-[11px] text-emerald-200">Total XP (Simulasi)</p>
+                <p id="statXP" class="text-lg sm:text-xl font-extrabold mt-0.5">1.250 XP</p>
+                <p id="statLevelLabel" class="text-[11px] text-emerald-100 mt-1">Level 4 · Eco Guardian</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                <p class="text-[11px] text-emerald-200">Eco Points (Simulasi)</p>
+                <p id="statEP" class="text-lg sm:text-xl font-extrabold mt-0.5">650 EP</p>
+                <p class="text-[11px] text-amber-200 mt-1">Bisa ditukar reward</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                <p class="text-[11px] text-emerald-200">Total Scan (Simulasi)</p>
+                <p id="statScan" class="text-lg sm:text-xl font-extrabold mt-0.5">24</p>
+                <p class="text-[11px] text-emerald-100 mt-1">Objek disimulasikan</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                <p class="text-[11px] text-emerald-200">Daily Streak</p>
+                <p class="text-lg sm:text-xl font-extrabold mt-0.5">7 hari</p>
+                <p class="text-[11px] text-emerald-100 mt-1">Konsisten memilah</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Progress -->
+        <div class="mt-5 pt-4 border-t border-white/15">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-emerald-100 font-medium">Progress Simulasi ke Level Berikutnya</span>
+            <span id="progressPercentText" class="font-bold text-white">63%</span>
+          </div>
+          <div class="w-full h-2.5 bg-emerald-950/70 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 63%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Left Column -->
+        <div class="space-y-5 sm:space-y-6">
+          <!-- Today's Challenge -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] sm:text-xs font-bold">Today's Challenge · +50 XP · +40 EP</span>
+              <span class="text-xs text-slate-400 font-medium">Harian (Simulasi)</span>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Bawa Tumbler & Bebas Botol PET Sekali Pakai</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Kurangi timbulan botol plastik sekali pakai hari ini, lalu konfirmasi aksi untuk simulasi klaim poin pemberdayaan.
+            </p>
+            <div class="mt-4 flex flex-col sm:flex-row gap-2">
+              <button type="button" id="btnDailyChallenge" onclick="completeDailyChallenge()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                Konfirmasi Selesai
+              </button>
+              <button type="button" onclick="switchTab('challenge')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                Lihat Semua Tantangan
+              </button>
+            </div>
+          </div>
+
+          <!-- Jadwal & Catatan -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <h2 class="text-base font-bold text-slate-900">Jadwal & Catatan Kegiatan Pilah / Bank Sampah</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Catat rencana jadwal setor botol PET/HDPE bersih ke Bank Sampah mitra inklusif.</p>
+            <form onsubmit="addSchedule(event)" class="mt-3 flex flex-col sm:flex-row gap-2">
+              <input id="scheduleInput" type="text" maxlength="120" placeholder="Contoh: Setor 2 kg botol PET bersih ke Bank Sampah..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 transition">Tambah</button>
+            </form>
+            <ul id="scheduleList" class="mt-3 space-y-2 text-xs"></ul>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-5 sm:space-y-6">
+          <!-- Peta Lokasi -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Lokasi Fasilitas Pengelolaan Sampah (Rancangan Pilot)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Rencana pilot 2–3 RW selama 8–12 minggu di Kec. Jekan Raya dan Kec. Pahandut, Palangka Raya.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">Target Pilot</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slate-800">📍 Bank Sampah & TPS 3R Palangka Raya</span>
+                <a href="https://maps.google.com/?q=Bank+Sampah+Palangka+Raya" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline">Buka Maps ↗</a>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Menghubungkan rumah tangga, kelompok perempuan pengelola bank sampah, dan pekerja sektor informal sebagai mitra penjemputan plastik PET/HDPE bersih bernilai ekonomi tinggi.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <span class="font-bold text-emerald-800 block">Wilayah Pilot #1: Kec. Jekan Raya</span>
+                  <span class="text-slate-500 mt-0.5 block">Kemitraan Bank Sampah · Menerima PET #1, HDPE #2, PP #5</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <span class="font-bold text-emerald-800 block">Wilayah Pilot #2: Kec. Pahandut</span>
+                  <span class="text-slate-500 mt-0.5 block">Kemitraan TPS 3R · Pemilahan & Daur Ulang Mekanis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rekomendasi Hari Ini -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 bg-emerald-50/60 border-emerald-200">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Nudge Informasi & Edukasi</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Pisahkan Botol PET Bersih & Wadah Organik</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Bilas sisa minuman sebelum menaruh botol plastik ke wadah anorganik agar kemurnian polimer terjaga untuk daur ulang mekanis dan mencegah kontaminasi silang.
+            </p>
+            <div class="mt-3.5 pt-3 border-t border-emerald-200/70 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-950">Alur: Masalah → Bukti Bogor → PILAHIN → Pilot RW</span>
+              <button type="button" onclick="switchTab('profile')" class="text-xs font-extrabold text-emerald-700 hover:underline">Lihat Data Benchmark →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catatan Transparansi Data -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-sm font-extrabold text-slate-900">Catatan Transparansi Data & Batasan Prototipe</h2>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">Penting untuk Penilaian</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          PILAHIN merupakan prototipe gagasan inovasi sosial berbasis web. Fitur Scan, XP, Eco Points, Challenge, Community, dan penukaran reward ditampilkan sebagai simulasi interaktif. Data aktivitas pengguna disimpan secara lokal melalui browser dan bukan merupakan data penggunaan masyarakat secara nyata. Integrasi AI, bank sampah, UMKM, serta sistem penukaran reward masih memerlukan pengembangan dan kerja sama lebih lanjut.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SCAN ==================== -->
+    <section id="tab-scan" class="tab-section hidden animate-view space-y-5 sm:space-y-6">
+      <div class="glass-card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-emerald-700">Subtema: Lingkungan · Nudge Visual & Panduan Pemilahan Hulu</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Scan Waste - Simulasi Identifikasi & Panduan Pemilahan</h2>
+            <p class="text-xs text-slate-500 mt-1">Visualisasi alur identifikasi kategori plastik (PET #1, HDPE #2, PP #5) beserta panduan preparasi hulu untuk mencegah kontaminasi silang.</p>
+          </div>
+          <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">Mode Simulasi Interaktif</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 mt-5">
+          <!-- Input & Sample Buttons -->
+          <div class="space-y-4">
+            <div class="border-2 border-dashed border-emerald-300 rounded-2xl p-5 sm:p-6 text-center bg-emerald-50/40">
+              <div id="uploadPreviewWrapper" class="hidden mb-3">
+                <img id="uploadPreviewImg" src="" alt="Preview sampel unggahan" class="max-h-36 mx-auto rounded-xl border border-emerald-200 object-contain bg-white p-1" />
+              </div>
+              <p class="text-sm font-bold text-slate-800">Unggah contoh foto atau pilih kategori di bawah</p>
+              <p class="text-xs text-slate-500 mt-1">Catatan: Unggah foto menampilkan simulasi contoh hasil identifikasi & panduan pemilahan visual (bukan pemrosesan model AI nyata).</p>
+              <div class="mt-4 flex flex-col sm:flex-row justify-center gap-2">
+                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition text-center">
+                  Unggah Foto (Simulasi)
+                  <input id="photoUploadInput" type="file" accept="image/*" class="hidden" onchange="simulateUpload(event)" />
+                </label>
+                <button type="button" onclick="resetScanSample()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+                  Reset ke PET #1
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-700 mb-2">1. Kategori Polimer Plastik Utama (Sesuai Naskah):</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="selectSample('pet')" data-sample="pet" class="sample-btn ring-2 ring-emerald-600 p-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-left text-xs font-bold text-emerald-950 transition">
+                  🥤 PET #1
+                  <span class="block text-[10px] font-normal text-slate-600 mt-0.5">Botol plastik minuman</span>
+                </button>
+                <button type="button" onclick="selectSample('hdpe')" data-sample="hdpe" class="sample-btn p-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-left text-xs font-bold text-emerald-950 transition">
+                  🧴 HDPE #2
+                  <span class="block text-[10px] font-normal text-slate-600 mt-0.5">Tutup botol & wadah tertentu</span>
+                </button>
+                <button type="button" onclick="selectSample('pp')" data-sample="pp" class="sample-btn p-3 rounded-xl border border-teal-200 bg-teal-50/70 hover:bg-teal-100 text-left text-xs font-bold text-teal-950 transition">
+                  🥡 PP #5
+                  <span class="block text-[10px] font-normal text-slate-600 mt-0.5">Kategori tambahan (gelas/wadah)</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-700 mb-2">2. Fraksi Pemisah (Cegah Kontaminasi Plastik di Hulu):</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="selectSample('kardus')" data-sample="kardus" class="sample-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+                  📦 Kardus Kering
+                </button>
+                <button type="button" onclick="selectSample('kaleng')" data-sample="kaleng" class="sample-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+                  🥫 Kaleng Aluminium
+                </button>
+                <button type="button" onclick="selectSample('organik')" data-sample="organik" class="sample-btn p-3 rounded-xl border border-amber-200 bg-amber-50/60 hover:bg-amber-100 text-left text-xs font-semibold text-amber-900 transition">
+                  🍌 Kulit Buah (Organik)
+                </button>
+                <button type="button" onclick="selectSample('residu')" data-sample="residu" class="sample-btn p-3 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-100 text-left text-xs font-semibold text-rose-900 transition">
+                  🧻 Sachet/Tisu Kotor (Residu)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scan Result Card (Panduan Pemilahan selalu tampil bersama hasil) -->
+          <div id="scanResultBox" class="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 flex flex-col justify-between space-y-4 shadow-sm">
+            <div class="space-y-4">
+              <div>
+                <span id="scanBadge" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">♻️ Daur Ulang Mekanis</span>
+                <h3 id="scanTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-2">PET #1 — Botol Plastik Minuman</h3>
+                <p id="scanMeta" class="text-xs font-semibold text-emerald-800 mt-0.5">Contoh hasil identifikasi: PET #1 (Simulasi)</p>
+              </div>
+
+              <div id="scanAlertBox" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-xs">
+                <p id="scanStatus" class="font-bold text-emerald-900">Status Daur Ulang: Layak Daur Ulang Mekanis (Flakes / Pelet PET)</p>
+                <p id="scanDesc" class="text-slate-600 mt-1 leading-relaxed">
+                  Botol plastik minuman (PET #1) yang dikosongkan, dibilas, dan dipisahkan dari tutup botol (HDPE #2) serta limbah organik/residu menjaga kemurnian bahan baku daur ulang mekanis.
+                </p>
+              </div>
+
+              <!-- Panduan Pemilahan (Nudge Visual & Informasi) -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="text-xs font-extrabold text-slate-800 mb-2 flex items-center gap-1.5">
+                  <span>📋</span> Panduan Pemilahan Hulu (Nudge Visual & Informasi)
+                </h4>
+                <ul id="scanSteps" class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                  <li>Kosongkan sisa cairan di dalam botol plastik minuman (PET #1) hingga tuntas.</li>
+                  <li>Bilas ringan dan tiriskan agar bebas gula/minyak yang memicu kontaminasi silang.</li>
+                  <li>Pisahkan tutup botol dan wadah tertentu berkode <strong>HDPE #2</strong> ke kelompok plastik keras.</li>
+                  <li>Pisahkan wadah/gelas berkode <strong>PP #5</strong> serta jauhkan dari sampah organik basah sebelum disetor ke Bank Sampah.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Konfirmasi Tindakan Pemilahan (Simulasi)</p>
+                <p class="text-[11px] text-slate-500">Simulasi perolehan +30 XP & +25 Eco Points setelah mengikuti panduan.</p>
+              </div>
+              <button type="button" onclick="confirmScanAction()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 transition">
+                Konfirmasi Aksi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHALLENGE ==================== -->
+    <section id="tab-challenge" class="tab-section hidden animate-view space-y-5 sm:space-y-6">
+      <div class="glass-card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Challenge & Penukaran Eco Points (Simulasi Gamifikasi)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Selesaikan simulasi misi harian, mingguan, dan komunitas untuk mengumpulkan XP & Eco Points (EP).</p>
+          </div>
+          <div class="self-start sm:self-auto px-4 py-2 rounded-xl bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm border border-amber-200">
+            Saldo Simulasi: <span id="challengeEP">650</span> EP
+          </div>
+        </div>
+
+        <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5"></div>
+
+        <!-- Penukaran Reward -->
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <h3 class="text-base font-bold text-slate-900">Skema Penukaran Eco Points ke Reward (Simulasi)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Batas minimum penukaran mengikuti rancangan insentif ekonomi sirkular di naskah (300 EP dan 500 EP).</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold mb-1">Min. Penukaran: 300 EP</span>
+                <h4 class="text-sm font-bold text-slate-900">Voucher Belanja Sembako / UMKM Lokal</h4>
+                <p class="text-xs text-slate-500 mt-1">Dapat ditukarkan pada UMKM lokal mitra program di wilayah pilot setelah kerja sama berjalan.</p>
+              </div>
+              <button type="button" onclick="redeemReward(300, 'Voucher Sembako / UMKM Lokal')" class="w-full sm:w-auto self-start px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">Simulasi Tukar 300 EP</button>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold mb-1">Min. Penukaran: 500 EP</span>
+                <h4 class="text-sm font-bold text-slate-900">Saldo Tabungan Bank Sampah Digital</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Saldo tabungan dapat dikonversi lebih lanjut menjadi Tabungan Emas melalui mitra bank sampah sesuai mekanisme kerja sama.
+                </p>
+              </div>
+              <button type="button" onclick="redeemReward(500, 'Saldo Tabungan Bank Sampah Digital')" class="w-full sm:w-auto self-start px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">Simulasi Tukar 500 EP</button>
+            </div>
+          </div>
+          <div id="redeemHistory" class="mt-4 space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: COMMUNITY ==================== -->
+    <section id="tab-community" class="tab-section hidden animate-view space-y-5 sm:space-y-6">
+      <div class="glass-card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-emerald-700">Inovasi Sosial Inklusif · Warga, Mahasiswa, Kader Bank Sampah & Sektor Informal</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Eco Community 🌱</h2>
+            <p class="text-xs text-slate-600 mt-1">Simulasi ruang kolaborasi masyarakat untuk berbagi aktivitas pemilahan, edukasi, dan kegiatan bank sampah.</p>
+          </div>
+          <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">Contoh / Demo Feed</span>
+        </div>
+
+        <form onsubmit="addCommunityPost(event)" class="mt-4 flex flex-col sm:flex-row gap-2">
+          <input id="communityPostInput" type="text" maxlength="280" placeholder="Tulis contoh kiriman aktivitas pemilahan atau kegiatan bank sampah (simulasi)..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 transition">Posting Demo</button>
+        </form>
+
+        <div id="communityFeed" class="mt-5 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PROFILE & RISET ==================== -->
+    <section id="tab-profile" class="tab-section hidden animate-view space-y-5 sm:space-y-6">
+      <div class="glass-card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div id="profileAvatar" class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shrink-0">EH</div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="profileDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900">Eco Hero</h2>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">Profil Simulasi</span>
+              </div>
+              <p class="text-xs text-slate-500">Pegiat Gaya Hidup Berkelanjutan · Subtema Lingkungan (Borneo Impact 2026)</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetDemoData()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+            Reset Data Simulasi
+          </button>
+        </div>
+
+        <!-- Landasan Riset & Benchmark Pemilahan Anorganik -->
+        <div class="mt-5">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Landasan Riset Empiris (Sesuai Naskah Ilmiah)</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2">Benchmark Pemilahan Anorganik — Data Bogor</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Sumber: Pegels et al. (2024), Zenodo Record 10889452, diolah penulis.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-semibold text-slate-500">Tanpa stiker</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">46,5%</p>
+              <p class="text-xs text-slate-500 mt-1">2.502 dari 5.384 observasi</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+              <p class="text-xs font-semibold text-emerald-800">Dengan stiker</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1">73,9%</p>
+              <p class="text-xs text-emerald-700 mt-1">501 dari 678 observasi</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200">
+              <p class="text-xs font-semibold text-teal-800">Selisih tingkat pemilahan</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-teal-800 mt-1">+27,4 poin persen</p>
+              <p class="text-xs text-teal-700 mt-1">Chi-square = 180,06; p &lt; 0,001</p>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+            Data benchmark berasal dari observasi pemilahan sampah rumah tangga di Bogor sebanyak 9.543 observasi dari 862 rumah tangga. Hasil analisis menunjukkan adanya asosiasi antara keberadaan stiker visual dan pemilahan anorganik yang benar. Temuan ini digunakan sebagai dasar perancangan fitur Scan Waste dan panduan pemilahan PILAHIN. Data tersebut tidak merepresentasikan kondisi masyarakat Palangka Raya secara statistik.
+          </div>
+
+          <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 font-semibold leading-relaxed">
+            Catatan: Hasil benchmark bersifat asosiatif, bukan bukti bahwa stiker secara langsung menyebabkan peningkatan pemilahan.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 space-y-1">
+    <p>© 2026 PILAHIN — Prototipe Gagasan Inovasi Sosial (Subtema: Lingkungan) · Lomba Karya Tulis Ilmiah FISIP UPR 2026 "Borneo Impact".</p>
+    <p class="text-[11px] text-slate-400">Visualisasi konsep berbasis web · Seluruh metrik pengguna pada prototipe ini merupakan simulasi interaktif.</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Navigasi Mobile" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-5 py-1.5 px-1 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <button type="button" onclick="switchTab('home')" data-tab="home" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-extrabold text-emerald-800 bg-emerald-50">
+      <span>🏠</span><span>Home</span>
+    </button>
+    <button type="button" onclick="switchTab('scan')" data-tab="scan" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-semibold text-slate-500">
+      <span>📷</span><span>Scan</span>
+    </button>
+    <button type="button" onclick="switchTab('challenge')" data-tab="challenge" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-semibold text-slate-500">
+      <span>🏆</span><span>Challenge</span>
+    </button>
+    <button type="button" onclick="switchTab('community')" data-tab="community" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-semibold text-slate-500">
+      <span>🌱</span><span>Community</span>
+    </button>
+    <button type="button" onclick="switchTab('profile')" data-tab="profile" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-semibold text-slate-500">
+      <span>👤</span><span>Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    // Safe Storage Wrapper
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      },
+      clear() {
+        try {
+          localStorage.clear();
+        } catch (e) {}
+      }
+    };
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = type === 'error'
+        ? 'bg-rose-900 text-white border-rose-700'
+        : 'bg-emerald-900 text-white border-emerald-700';
+      toast.className = `${styles} border px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto animate-view`;
+      toast.innerHTML = `<span>${escapeHTML(message)}</span><button type="button" onclick="this.parentElement.remove()" class="text-white/70 hover:text-white font-bold">✕</button>`;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3800);
+    }
+
+    const defaultSchedules = [
+      'Contoh Jadwal: Sabtu, 09.00 WIB — Penimbangan PET #1 & HDPE #2 bersih di Bank Sampah wilayah pilot'
+    ];
+
+    const defaultPosts = [
+      {
+        author: 'Contoh Postingan · Kader Bank Sampah (Simulasi)',
+        time: 'Ilustrasi Aktivitas',
+        text: 'Contoh kolaborasi: Rumah tangga anggota menyetorkan botol plastik minuman (PET #1) yang sudah dibilas dan dipisahkan dari tutup botol (HDPE #2) sehingga lebih siap untuk daur ulang mekanis.'
+      },
+      {
+        author: 'Contoh Postingan · Relawan Mahasiswa & Sektor Informal (Simulasi)',
+        time: 'Ilustrasi Edukasi',
+        text: 'Contoh edukasi komunitas: Pemisahan plastik bersih dari sampah organik dan residu di tingkat rumah tangga membantu mencegah kontaminasi silang pada alur pengumpulan.'
+      }
+    ];
+
+    const missionsData = [
+      { id: 'm1', badge: 'Misi Harian · +40 EP', badgeClass: 'text-emerald-700 bg-emerald-50', title: 'Bebas Botol PET Sekali Pakai', desc: 'Simulasi kebiasaan membawa botol minum isi ulang selama beraktivitas.', xp: 50, ep: 40 },
+      { id: 'm2', badge: 'Misi Mingguan · +100 EP', badgeClass: 'text-teal-700 bg-teal-50', title: 'Setor 1 Kg PET/HDPE Terpilah', desc: 'Simulasi penyetoran botol plastik bersih terpilah ke Bank Sampah mitra pilot.', xp: 120, ep: 100 },
+      { id: 'm3', badge: 'Misi Komunitas · +150 EP', badgeClass: 'text-sky-700 bg-sky-50', title: 'Edukasi Pilah di Lingkungan RW', desc: 'Simulasi ajakan pemilahan sampah rumah tangga inklusif bersama warga sekitar.', xp: 150, ep: 150 }
+    ];
+
+    let state = {
+      name: safeStorage.get('pilahin_name', 'Eco Hero'),
+      xp: parseInt(safeStorage.get('pilahin_xp', '1250'), 10) || 1250,
+      ep: parseInt(safeStorage.get('pilahin_ep', '650'), 10) || 650,
+      scans: parseInt(safeStorage.get('pilahin_scans', '24'), 10) || 24,
+      dailyDone: safeStorage.get('pilahin_daily_done', 'false') === 'true',
+      claimedMissions: JSON.parse(safeStorage.get('pilahin_claimed', '[]')),
+      schedules: JSON.parse(safeStorage.get('pilahin_schedules', JSON.stringify(defaultSchedules))),
+      posts: JSON.parse(safeStorage.get('pilahin_posts', JSON.stringify(defaultPosts))),
+      redeems: JSON.parse(safeStorage.get('pilahin_redeems', '[]'))
+    };
+
+    const samples = {
+      pet: {
+        badge: '♻️ Daur Ulang Mekanis',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        alertClass: 'bg-emerald-50 border-emerald-100',
+        statusClass: 'text-emerald-900',
+        title: 'PET #1 — Botol Plastik Minuman',
+        meta: 'Contoh hasil identifikasi: PET #1 (Simulasi)',
+        status: 'Status Daur Ulang: Layak Daur Ulang Mekanis (Flakes / Pelet PET)',
+        desc: 'Botol plastik minuman (PET #1) yang dikosongkan, dibilas, dan dipisahkan dari tutup botol (HDPE #2) serta limbah organik/residu menjaga kemurnian bahan baku daur ulang mekanis.',
+        steps: [
+          'Kosongkan sisa cairan di dalam botol plastik minuman (PET #1) hingga tuntas.',
+          'Bilas ringan dan tiriskan agar bebas gula/minyak yang memicu kontaminasi silang.',
+          'Pisahkan tutup botol dan wadah tertentu berkode HDPE #2 ke kelompok plastik keras.',
+          'Pisahkan wadah/gelas berkode PP #5 serta jauhkan dari sampah organik basah sebelum disetor ke Bank Sampah.'
+        ]
+      },
+      hdpe: {
+        badge: '♻️ Daur Ulang Mekanis',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        alertClass: 'bg-emerald-50 border-emerald-100',
+        statusClass: 'text-emerald-900',
+        title: 'HDPE #2 — Tutup Botol dan Wadah Tertentu',
+        meta: 'Contoh hasil identifikasi: HDPE #2 (Simulasi)',
+        status: 'Status Daur Ulang: Layak Daur Ulang Mekanis (Pelet HDPE)',
+        desc: 'Tutup botol dan wadah plastik keras tertentu (HDPE #2) memiliki titik leleh berbeda dari botol PET #1 sehingga perlu dipisahkan agar hasil pencacahan seragam.',
+        steps: [
+          'Pisahkan tutup botol (HDPE #2) dari badan botol minuman (PET #1).',
+          'Pastikan wadah sabun/sampo (HDPE #2) kosong dan dibilas dari sisa cairan.',
+          'Simpan terpisah dari kategori tambahan PP #5 maupun fraksi organik/residu.',
+          'Setorkan ke Bank Sampah atau TPS 3R mitra untuk jalur daur ulang mekanis.'
+        ]
+      },
+      pp: {
+        badge: '♻️ Kategori Tambahan',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        alertClass: 'bg-teal-50 border-teal-100',
+        statusClass: 'text-teal-900',
+        title: 'PP #5 — Kategori Tambahan (Gelas Plastik / Wadah Makanan)',
+        meta: 'Contoh hasil identifikasi: PP #5 (Simulasi)',
+        status: 'Status Daur Ulang: Layak Daur Ulang Mekanis (Terpisah dari PET #1 & HDPE #2)',
+        desc: 'Polypropylene (PP #5) merupakan kategori tambahan pada kemasan gelas minuman dan wadah makanan yang dapat didaur ulang apabila bersih dari sisa makanan dan minyak.',
+        steps: [
+          'Bersihkan sisa makanan, kuah, atau minyak dari wadah PP #5.',
+          'Lepas lapisan penutup (lid foil/plastik tipis) jika menempel pada bibir gelas.',
+          'Kelompokkan terpisah dari botol minuman PET #1 dan tutup botol HDPE #2.',
+          'Kumpulkan dalam kondisi kering untuk disetorkan ke Bank Sampah.'
+        ]
+      },
+      kardus: {
+        badge: '📦 Fraksi Pemisah Kering',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        alertClass: 'bg-slate-50 border-slate-200',
+        statusClass: 'text-slate-900',
+        title: 'Kardus & Kertas Kering (Fraksi Pemisah)',
+        meta: 'Contoh hasil identifikasi: Fraksi Kertas/Kardus (Simulasi)',
+        status: 'Panduan Pemilahan: Pisahkan dari Aliran Plastik & Jaga Tetap Kering',
+        desc: 'Kardus kering perlu dipisahkan dari botol plastik agar tidak menyerap sisa cairan yang menurunkan nilai daur ulang kedua material.',
+        steps: [
+          'Pastikan botol plastik PET #1 sudah kosong sebelum disimpan berdekatan.',
+          'Lipat pipih kardus kering dan simpan di wadah terpisah dari limbah basah.',
+          'Setorkan ke Bank Sampah sesuai jadwal pengumpulan.'
+        ]
+      },
+      kaleng: {
+        badge: '🥫 Fraksi Pemisah Logam',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        alertClass: 'bg-slate-50 border-slate-200',
+        statusClass: 'text-slate-900',
+        title: 'Kaleng Aluminium / Logam (Fraksi Pemisah)',
+        meta: 'Contoh hasil identifikasi: Fraksi Logam (Simulasi)',
+        status: 'Panduan Pemilahan: Pisahkan dari Polimer Plastik (PET #1 / HDPE #2 / PP #5)',
+        desc: 'Pemisahan logam di tingkat rumah tangga mencegah kontaminasi material keras pada mesin pencacah plastik.',
+        steps: [
+          'Kosongkan sisa minuman di dalam kaleng.',
+          'Simpan terpisah dari wadah plastik PET #1, HDPE #2, dan PP #5.',
+          'Setorkan ke Bank Sampah mitra secara terpilah.'
+        ]
+      },
+      organik: {
+        badge: '🍌 Fraksi Pemisah Organik',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        alertClass: 'bg-amber-50 border-amber-200',
+        statusClass: 'text-amber-950',
+        title: 'Kulit Buah / Sisa Makanan (Organik)',
+        meta: 'Contoh hasil identifikasi: Fraksi Organik (Simulasi)',
+        status: 'Peringatan Kontaminasi: Jauhkan dari Plastik PET #1, HDPE #2, dan PP #5!',
+        desc: 'Pencampuran limbah organik basah dengan plastik menyebabkan kontaminasi silang yang menurunkan kualitas daur ulang mekanis.',
+        steps: [
+          'Masukkan limbah organik ke wadah komposter, biopori, atau tempat sampah organik terpisah.',
+          'Jangan mencampur sisa makanan ke dalam kantong berisi botol PET #1 atau wadah PP #5.',
+          'Bilas wadah plastik yang sempat terkena sisa makanan sebelum disimpan.'
+        ]
+      },
+      residu: {
+        badge: '🧻 Fraksi Residu',
+        badgeClass: 'bg-rose-100 text-rose-900',
+        alertClass: 'bg-rose-50 border-rose-200',
+        statusClass: 'text-rose-950',
+        title: 'Sachet Multilayer / Tisu Kotor (Residu)',
+        meta: 'Contoh hasil identifikasi: Fraksi Residu (Simulasi)',
+        status: 'Panduan Pemilahan: Pisahkan ke Wadah Residu',
+        desc: 'Kemasan multilayer kotor dan tisu tidak termasuk kategori daur ulang mekanis PET #1, HDPE #2, maupun PP #5.',
+        steps: [
+          'Buang ke tempat sampah residu tertutup agar tidak mengotori plastik terpilah.',
+          'Pastikan plastik PET #1, HDPE #2, dan PP #5 tetap bersih dan terpisah.',
+          'Kurangi penggunaan kemasan sekali pakai secara bertahap.'
+        ]
+      }
+    };
+
+    function getInitials(name) {
+      return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'EH';
+    }
+
+    function syncUI() {
+      const initials = getInitials(state.name);
+      document.getElementById('headerUserName').textContent = state.name;
+      document.getElementById('headerAvatar').textContent = initials;
+      document.getElementById('heroUserName').textContent = state.name;
+      document.getElementById('profileDisplayName').textContent = state.name;
+      document.getElementById('profileAvatar').textContent = initials;
+
+      document.getElementById('statXP').textContent = state.xp.toLocaleString('id-ID') + ' XP';
+      document.getElementById('statEP').textContent = state.ep.toLocaleString('id-ID') + ' EP';
+      document.getElementById('challengeEP').textContent = state.ep.toLocaleString('id-ID');
+      document.getElementById('statScan').textContent = state.scans;
+
+      const level = Math.floor(state.xp / 300);
+      const pct = Math.min(100, Math.round(((state.xp % 300) / 300) * 100));
+      document.getElementById('statLevelLabel').textContent = `Level ${level} · Eco Guardian`;
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      const dailyBtn = document.getElementById('btnDailyChallenge');
+      if (state.dailyDone) {
+        dailyBtn.textContent = '✓ Selesai (+50 XP · +40 EP)';
+        dailyBtn.disabled = true;
+        dailyBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      } else {
+        dailyBtn.textContent = 'Konfirmasi Selesai';
+        dailyBtn.disabled = false;
+        dailyBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+
+      renderSchedules();
+      renderMissions();
+      renderRedeems();
+      renderCommunity();
+
+      safeStorage.set('pilahin_name', state.name);
+      safeStorage.set('pilahin_xp', String(state.xp));
+      safeStorage.set('pilahin_ep', String(state.ep));
+      safeStorage.set('pilahin_scans', String(state.scans));
+      safeStorage.set('pilahin_daily_done', String(state.dailyDone));
+      safeStorage.set('pilahin_claimed', JSON.stringify(state.claimedMissions));
+      safeStorage.set('pilahin_schedules', JSON.stringify(state.schedules));
+      safeStorage.set('pilahin_posts', JSON.stringify(state.posts));
+      safeStorage.set('pilahin_redeems', JSON.stringify(state.redeems));
+    }
+
+    function renderSchedules() {
+      const list = document.getElementById('scheduleList');
+      list.innerHTML = state.schedules.map((item, idx) => `
+        <li class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center justify-between gap-2">
+          <span class="text-slate-700 leading-snug">🗓️ ${escapeHTML(item)}</span>
+          <button type="button" onclick="removeSchedule(${idx})" class="text-slate-400 hover:text-rose-600 font-bold text-xs px-1.5 shrink-0" title="Hapus jadwal">✕</button>
+        </li>
+      `).join('');
+    }
+
+    function renderMissions() {
+      const grid = document.getElementById('missionsGrid');
+      grid.innerHTML = missionsData.map(m => {
+        const isClaimed = state.claimedMissions.includes(m.id);
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold ${m.badgeClass} px-2 py-0.5 rounded">${m.badge}</span>
+              <h3 class="font-bold text-sm text-slate-900 mt-2">${m.title}</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${m.desc}</p>
+            </div>
+            <button type="button" ${isClaimed ? 'disabled' : `onclick="claimMission('${m.id}', ${m.xp}, ${m.ep}, '${m.title}')"`}
+              class="mt-4 w-full py-2.5 rounded-xl ${isClaimed ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-emerald-700 hover:bg-emerald-800 text-white'} text-xs font-bold transition">
+              ${isClaimed ? '✓ Sudah Diklaim' : `Simulasi Klaim +${m.ep} EP`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRedeems() {
+      const box = document.getElementById('redeemHistory');
+      if (!state.redeems.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = `<p class="font-bold text-slate-700 mb-1.5">Riwayat Simulasi Penukaran Reward:</p>` +
+        state.redeems.map(r => `
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold flex items-center justify-between gap-2">
+            <span>✓ Simulasi: ${escapeHTML(r.name)} (-${r.cost} EP)</span>
+            <span class="text-[11px] text-emerald-700">${escapeHTML(r.time)}</span>
+          </div>
+        `).join('');
+    }
+
+    function renderCommunity() {
+      const feed = document.getElementById('communityFeed');
+      feed.innerHTML = state.posts.map(p => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+            <span class="font-bold text-emerald-900">${escapeHTML(p.author)}</span>
+            <span class="text-slate-400 font-medium">${escapeHTML(p.time)}</span>
+          </div>
+          <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${escapeHTML(p.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('tab-inactive', !active);
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-emerald-800', active);
+        btn.classList.toggle('font-extrabold', active);
+        btn.classList.toggle('bg-emerald-50', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('font-semibold', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function dismissGuidePermanently() {
+      safeStorage.set('pilahin_guide_seen', 'true');
+      closeModal('guideModal');
+    }
+
+    function openAccountModal() {
+      document.getElementById('modalNameInput').value = state.name;
+      openModal('accountModal');
+    }
+
+    function quickGoogleLogin() {
+      state.name = 'Eco Hero (Demo)';
+      syncUI();
+      closeModal('accountModal');
+      showToast('Menggunakan profil simulasi Eco Hero');
+    }
+
+    function saveAccountModal(e) {
+      e.preventDefault();
+      const val = document.getElementById('modalNameInput').value.trim();
+      if (val) state.name = val;
+      syncUI();
+      closeModal('accountModal');
+      showToast('Nama profil simulasi diperbarui!');
+    }
+
+    function completeDailyChallenge() {
+      if (state.dailyDone) return;
+      state.dailyDone = true;
+      state.xp += 50;
+      state.ep += 40;
+      syncUI();
+      showToast('Simulasi tantangan harian selesai! +50 XP & +40 EP');
+    }
+
+    function addSchedule(e) {
+      e.preventDefault();
+      const input = document.getElementById('scheduleInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.schedules.unshift(val);
+      input.value = '';
+      syncUI();
+      showToast('Catatan jadwal simulasi ditambahkan');
+    }
+
+    function removeSchedule(index) {
+      state.schedules.splice(index, 1);
+      syncUI();
+    }
+
+    function selectSample(key) {
+      const item = samples[key];
+      if (!item) return;
+
+      document.querySelectorAll('.sample-btn').forEach(btn => {
+        btn.classList.toggle('ring-2', btn.dataset.sample === key);
+        btn.classList.toggle('ring-emerald-600', btn.dataset.sample === key);
+      });
+
+      const badge = document.getElementById('scanBadge');
+      badge.textContent = item.badge;
+      badge.className = `inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${item.badgeClass}`;
+
+      const alertBox = document.getElementById('scanAlertBox');
+      alertBox.className = `p-3.5 rounded-xl border text-xs ${item.alertClass}`;
+
+      const status = document.getElementById('scanStatus');
+      status.textContent = item.status;
+      status.className = `font-bold ${item.statusClass}`;
+
+      document.getElementById('scanTitle').textContent = item.title;
+      document.getElementById('scanMeta').textContent = item.meta;
+      document.getElementById('scanDesc').textContent = item.desc;
+      document.getElementById('scanSteps').innerHTML = item.steps.map(s => `<li>${escapeHTML(s)}</li>`).join('');
+    }
+
+    function simulateUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      selectSample('pet');
+      document.getElementById('scanMeta').textContent = `File unggahan: ${file.name} · Contoh hasil identifikasi: PET #1 (Simulasi)`;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = document.getElementById('uploadPreviewImg');
+        img.src = evt.target.result;
+        document.getElementById('uploadPreviewWrapper').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+      showToast('Contoh hasil identifikasi ditampilkan (Simulasi)');
+    }
+
+    function resetScanSample() {
+      document.getElementById('photoUploadInput').value = '';
+      document.getElementById('uploadPreviewWrapper').classList.add('hidden');
+      document.getElementById('uploadPreviewImg').src = '';
+      selectSample('pet');
+    }
+
+    function confirmScanAction() {
+      state.xp += 30;
+      state.ep += 25;
+      state.scans += 1;
+      syncUI();
+      showToast('Simulasi pemilahan dikonfirmasi! +30 XP & +25 EP');
+    }
+
+    function claimMission(id, xpAdd, epAdd, title) {
+      if (state.claimedMissions.includes(id)) return;
+      state.claimedMissions.push(id);
+      state.xp += xpAdd;
+      state.ep += epAdd;
+      syncUI();
+      showToast(`Simulasi misi "${title}" selesai! +${xpAdd} XP & +${epAdd} EP`);
+    }
+
+    function redeemReward(cost, name) {
+      if (state.ep < cost) {
+        showToast('Eco Points simulasi belum mencukupi untuk reward ini.', 'error');
+        return;
+      }
+      state.ep -= cost;
+      const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      state.redeems.unshift({ name, cost, time: `Hari ini, ${now} WIB` });
+      syncUI();
+      showToast(`Simulasi penukaran ${cost} EP untuk ${name} berhasil!`);
+    }
+
+    function addCommunityPost(e) {
+      e.preventDefault();
+      const input = document.getElementById('communityPostInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.posts.unshift({
+        author: `${state.name} (Simulasi Pengguna)`,
+        time: 'Baru saja · Demo',
+        text
+      });
+      input.value = '';
+      syncUI();
+      showToast('Contoh kiriman simulasi ditambahkan ke feed!');
+    }
+
+    function resetDemoData() {
+      safeStorage.clear();
+      state = {
+        name: 'Eco Hero',
+        xp: 1250,
+        ep: 650,
+        scans: 24,
+        dailyDone: false,
+        claimedMissions: [],
+        schedules: [...defaultSchedules],
+        posts: [...defaultPosts],
+        redeems: []
+      };
+      resetScanSample();
+      syncUI();
+      showToast('Data simulasi prototipe telah direset ke kondisi awal.');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('guideModal');
+        closeModal('accountModal');
+      }
+    });
+
+    ['guideModal', 'accountModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    if (safeStorage.get('pilahin_guide_seen', 'false') !== 'true') {
+      openModal('guideModal');
+    }
+
+    syncUI();
+  </script>
+</body>
+</html>
